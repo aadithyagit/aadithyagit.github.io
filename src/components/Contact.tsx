@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Send, MapPin, ArrowUpRight, Check } from 'lucide-react';
+import { Mail, Send, MapPin, ArrowUpRight, Check, Copy } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
@@ -9,6 +9,17 @@ const Contact: React.FC = () => {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -94,9 +105,19 @@ const Contact: React.FC = () => {
             ))}
 
             <div className="subtle-card rounded-xl p-4.5 border border-zinc-850 mt-4">
-              <p className="font-mono text-xs text-zinc-400 mb-1">Looking for candidates?</p>
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <p className="font-mono text-xs text-zinc-400">Prefer direct email?</p>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1.5 text-[11px] font-mono text-sky-400 hover:text-sky-300"
+                >
+                  {copied ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
+                  {copied ? 'Copied' : 'Copy Email'}
+                </button>
+              </div>
               <p className="text-zinc-500 text-xs leading-relaxed">
-                Available for internships, graduation roles (Class of 2027), and immediate remote technical collaborations.
+                This static portfolio has no backend mail server: submitting the form opens a pre-filled draft in your email client (mailto handoff).
               </p>
             </div>
           </div>

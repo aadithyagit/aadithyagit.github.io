@@ -20,7 +20,7 @@ const Skills: React.FC = () => {
               Technical Skills
             </h2>
             <p className="text-zinc-500 text-xs font-mono">
-              VERIFIED THROUGH RESUME & PRODUCTION PROJECTS
+              TIERED BY PUBLIC REPOSITORY EVIDENCE
             </p>
           </div>
         </div>
@@ -69,11 +69,11 @@ const Skills: React.FC = () => {
         {/* Architectural summary banner */}
         <div className="mt-8 p-4.5 rounded-xl bg-zinc-900/40 border border-zinc-850 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="text-xs text-zinc-400">
-            <span className="text-zinc-200 font-medium font-mono mr-2">Core Workflow:</span>
-            Python (FastAPI, Scikit-learn, PyTorch) · PostgreSQL & SQLite · Docker · AWS · LangGraph
+            <span className="text-zinc-200 font-medium font-mono mr-2">Primary Stack:</span>
+            Python (FastAPI, Scikit-learn, SQLAlchemy) · TypeScript (React 19, Next.js) · Node.js/Express · SQL (MySQL/SQLite) · Docker &amp; GitHub Actions
           </div>
           <div className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
-            100% Deterministic Testing
+            Core &gt; Working &gt; Roadmap
           </div>
         </div>
 
