@@ -123,6 +123,24 @@ const Projects: React.FC = () => {
                   </span>
                 ))}
               </div>
+
+              {'screenshots' in p && Array.isArray(p.screenshots) && p.screenshots.length > 0 && (
+                <div className="grid sm:grid-cols-2 gap-4 mt-6">
+                  {p.screenshots.map((shot) => (
+                    <figure
+                      key={shot.src}
+                      className="rounded-xl overflow-hidden border border-slate-800 bg-[#060b16]"
+                    >
+                      <img
+                        src={shot.src}
+                        alt={shot.alt}
+                        loading="lazy"
+                        className="w-full h-auto block"
+                      />
+                    </figure>
+                  ))}
+                </div>
+              )}
             </motion.article>
           ))}
         </div>
