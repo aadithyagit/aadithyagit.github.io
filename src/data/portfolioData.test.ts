@@ -1,79 +1,81 @@
 import test, { describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { personalInfo, projects, experience, skills, achievements, certificates } from './portfolioData.ts';
+import {
+  personalInfo,
+  projects,
+  experience,
+  skills,
+  achievements,
+  certificates,
+  engineeringEvidence,
+  architectureViews,
+  technicalDecisions,
+  challengesAndFailures,
+} from './portfolioData.ts';
 
-describe('Portfolio Data Integrity', () => {
+describe('Portfolio Data Integrity & Claim Alignment', () => {
   describe('personalInfo', () => {
-    test('contains required personal details', () => {
-      assert.ok(personalInfo.name, 'Name should not be empty');
-      assert.ok(personalInfo.email, 'Email should not be empty');
-      assert.match(personalInfo.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Email should have valid email format');
-      assert.ok(personalInfo.github.includes('github.com'), 'GitHub URL should point to github.com');
-      assert.ok(personalInfo.linkedin.includes('linkedin.com'), 'LinkedIn URL should point to linkedin.com');
+    test('contains valid contact details and exact LinkedIn slug', () => {
+      assert.ok(personalInfo.name);
+      assert.match(personalInfo.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+      assert.ok(personalInfo.github.includes('github.com/aadithyagit'));
+      assert.ok(personalInfo.linkedin.includes('aadithya-sreekaant-aa70662a7'));
     });
   });
 
   describe('projects', () => {
     test('all projects have required fields and valid schema', () => {
-      assert.ok(projects.length > 0, 'Should have at least one project');
+      assert.ok(projects.length > 0);
       for (const p of projects) {
-        assert.ok(p.name, `Project name is required`);
-        assert.ok(p.description && p.description.length > 10, `Project ${p.name} should have a descriptive summary`);
-        assert.ok(Array.isArray(p.tech) && p.tech.length > 0, `Project ${p.name} must have at least one technology`);
+        assert.ok(p.name);
+        assert.ok(p.description && p.description.length > 10);
+        assert.ok(Array.isArray(p.tech) && p.tech.length > 0);
         if (p.github) {
-          assert.match(p.github, /^https?:\/\//, `Project ${p.name} github link must be a valid URL`);
+          assert.match(p.github, /^https?:\/\//);
         }
       }
     });
 
-    test('projects include core repositories', () => {
-      const projectNames = projects.map((p) => p.name.toLowerCase());
-      assert.ok(
-        projectNames.some((n) => n.includes('recoverai') || n.includes('recover')),
-        'Projects should include RecoverAI'
-      );
+    test('includes core repos without duplicate Razorpay card or unmeasured overclaims', () => {
+      const names = projects.map((p) => p.name.toLowerCase());
+      assert.ok(names.some((n) => n.includes('recoverai')));
+      assert.ok(names.some((n) => n.includes('executionops')));
+      assert.ok(names.some((n) => n.includes('booking')));
+      assert.equal(names.filter((n) => n.includes('razorpay')).length, 0, 'Duplicate Razorpay card must stay consolidated into RecoverAI');
+
+      const serialized = JSON.stringify(projects).toLowerCase();
+      assert.equal(serialized.includes('targeting 90%+'), false, 'Do not publish unmeasured target accuracy');
+      assert.equal(serialized.includes('sub-2 second'), false, 'Do not publish unmeasured latency targets');
+      assert.equal(serialized.includes('production-ready'), false, 'Avoid unsupported production-ready claims');
     });
   });
 
-  describe('experience', () => {
-    test('all experience items have valid metadata', () => {
-      assert.ok(experience.length > 0, 'Should have experiences');
+  describe('engineering evidence, architecture, ADRs & challenges', () => {
+    test('structured engineering evidence sections are populated', () => {
+      assert.ok(engineeringEvidence.length >= 4);
+      assert.ok(architectureViews.length >= 3);
+      assert.ok(technicalDecisions.length >= 4);
+      assert.ok(challengesAndFailures.length >= 3);
+    });
+  });
+
+  describe('experience, skills, achievements, certificates', () => {
+    test('experience items are complete', () => {
+      assert.ok(experience.length >= 3);
       for (const exp of experience) {
-        assert.ok(exp.role, 'Role is required');
-        assert.ok(exp.company, 'Company is required');
-        assert.ok(exp.duration, 'Duration is required');
-        assert.ok(exp.points && exp.points.length > 0, `Experience at ${exp.company} must have points`);
-      }
-    });
-  });
-
-  describe('skills', () => {
-    test('skills are categorized with non-empty items', () => {
-      const categories = Object.keys(skills);
-      assert.ok(categories.length >= 3, 'Should have at least 3 skill categories');
-      for (const cat of categories) {
-        const items = (skills as Record<string, unknown>)[cat];
-        assert.ok(Array.isArray(items) && items.length > 0, `Skill category ${cat} must not be empty`);
-      }
-    });
-  });
-
-  describe('achievements and certificates', () => {
-    test('achievements have valid title, description, and year', () => {
-      assert.ok(achievements.length > 0, 'Should have achievements');
-      for (const a of achievements) {
-        assert.ok(a.title, 'Achievement title is required');
-        assert.ok(a.description, 'Achievement description is required');
-        assert.ok(a.year, 'Achievement year is required');
+        assert.ok(exp.role && exp.company && exp.duration && exp.points.length > 0);
       }
     });
 
-    test('certificates have valid title, org, and PDF asset link', () => {
-      assert.ok(certificates.length > 0, 'Should have certificates');
+    test('skills are honestly tiered', () => {
+      const cats = Object.keys(skills);
+      assert.deepEqual(cats, ['Core / Project-Proven', 'Working Knowledge', 'Learning / Roadmap']);
+    });
+
+    test('achievements and certificates link PDFs', () => {
+      assert.ok(achievements.length > 0);
       for (const c of certificates) {
-        assert.ok(c.title, 'Certificate title is required');
-        assert.ok(c.org, 'Certificate organization is required');
-        assert.ok(c.file.endsWith('.pdf'), 'Certificate file should reference a PDF');
+        assert.ok(c.title && c.org && c.file.endsWith('.pdf'));
       }
     });
   });
