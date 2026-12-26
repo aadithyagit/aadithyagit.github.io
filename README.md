@@ -1,84 +1,30 @@
-# Aadithya Sreekaant P — Personal Developer Portfolio
+# Aadithya Sreekaant P — Engineering Case-Study Portfolio
 
-> Modern, performance-focused personal portfolio website inspired by high-end developer portfolios and design systems (Linear, Vercel). Built with **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**.
+[![CI](https://github.com/aadithyagit/aadithyagit.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/aadithyagit/aadithyagit.github.io/actions/workflows/ci.yml)
+![Stack](https://img.shields.io/badge/stack-React%2019%20%2B%20TypeScript%20%2B%20Vite%208-38bdf8)
 
-🌐 **Live URL**: [https://aadithyagit.github.io/](https://aadithyagit.github.io/)
+Live site: [https://aadithyagit.github.io/](https://aadithyagit.github.io/)
 
----
+## Overview
+A recruiter-focused engineering case-study portfolio highlighting verified public GitHub repositories (**ExecutionOps**, **RecoverAI**, **Private Space Booking System**), interactive architecture exploration, verified test/evaluation evidence, Technical Decision Records (ADRs), real bugs fixed, and public-safe internship/research certificates.
 
-## ⚡ Tech Stack
+## Key Improvements (2026-12-26)
+- **Single Source of Truth Alignment:** Removed duplicated hardcoded metrics in `Projects.tsx`, consolidated the duplicate `Razorpay Payment Recovery` card into `RecoverAI`, reframed `EnterpriseIQ` honestly as a planned roadmap evolution of `ExecutionOps` (removing unmeasured `90%+` / `sub-2s` / `production-ready` claims), and tiered skills strictly by repository evidence.
+- **Engineering Insights Hub (`EngineeringInsights.tsx`):** Interactive Architecture Explorer, Verified Evidence table, Architecture Decision Records (ADRs), Real Challenges & Fixes, and Demo Hub linking directly to repo docs, evaluation reports, and OpenAPI specs.
+- **Accessibility & UX:** Wrapped Framer Motion in `<MotionConfig reducedMotion="user">`, added skip-to-content link, `<main>` landmark, visible `:focus-visible` outlines, reduced-motion CSS fallback, honest `mailto:` handoff notice + one-click Copy Email button, and corrected JSON-LD LinkedIn URL.
+- **Privacy & Security:** Static site with zero analytics trackers and zero backend data storage.
+- **Data Integrity Tests:** Enforces claim alignment (fails if unmeasured overclaims or duplicate cards reappear).
 
-- **Framework**: React 19 + Vite 8
-- **Language**: TypeScript (Strict Mode)
-- **Styling**: Tailwind CSS v4
-- **Animations**: Framer Motion
-- **Icons**: Lucide React + Custom SVG Icons
-- **Resilience**: React ErrorBoundary with graceful fallback
-- **CI/CD**: GitHub Actions (Lint, Build, and Automated Pages Deployment)
-- **Deployment**: GitHub Pages (Domain: `aadithyagit.github.io`)
-
----
-
-## 📂 Project Structure
-
-```text
-portfolio/
-├── public/                  # Static assets (Photos, PDFs, Certificates)
-├── src/
-│   ├── components/
-│   │   ├── Navbar.tsx       # Terminal-style nav with scroll progress bar
-│   │   ├── Hero.tsx         # Headline, portrait, social links, CTAs
-│   │   ├── About.tsx        # Bio, Core Areas & integrated Education
-│   │   ├── Skills.tsx       # 4-tab interactive technical skills selector
-│   │   ├── Projects.tsx     # 2-column showcase for GitHub repos + standard cards
-│   │   ├── Experience.tsx   # Verified internships timeline with certificate viewer
-│   │   ├── Achievements.tsx # Milestones with side-by-side visual proofs & modals
-│   │   ├── Certificates.tsx # Direct interactive PDF certificate viewer
-│   │   └── Contact.tsx      # Contact form and channels
-│   ├── data/
-│   │   └── portfolioData.ts # Centralized data store
-│   ├── index.css            # Custom design system tokens & animations
-│   ├── App.tsx              # Root component orchestrator
-│   └── main.tsx             # Application entrypoint
-├── vite.config.ts           # Build configuration
-└── package.json             # Scripts & dependencies
+## Local Development & Verification
+```bash
+git clone https://github.com/aadithyagit/aadithyagit.github.io.git
+cd aadithyagit.github.io
+npm install
+npm test
+npm run lint
+npm run build
 ```
 
----
-
-## 🚀 Local Development
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/aadithyagit/aadithyagit.github.io.git
-   cd aadithyagit.github.io
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Start development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Build for production:
-   ```bash
-   npm run build
-   ```
-
-5. Deploy updates to GitHub Pages:
-   ```bash
-   npm run deploy
-   ```
-
----
-
-## 👤 Author
-
-**Aadithya Sreekaant P**
-- GitHub: [@aadithyagit](https://github.com/aadithyagit)
-- LinkedIn: [Aadithya Sreekaant](https://www.linkedin.com/in/aadithya-sreekaant-aa70662a7/)
-- Email: [aadhitari@gmail.com](mailto:aadhitari@gmail.com)
+## Notes
+- Resume PDF (`public/resume.pdf`) should be replaced with your latest approved PDF matching the updated GitHub v2 metrics before placement drives.
+- Run Lighthouse in Chrome DevTools after pushing to capture live performance, accessibility, and SEO scores (no scores are fabricated here).
